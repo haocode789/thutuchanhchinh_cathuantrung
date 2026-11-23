@@ -99,7 +99,7 @@ function noteFail(key) { const f = loginFails.get(key); loginFails.set(key, { n:
    - Một API /api/home trả về cả cấu hình + lĩnh vực + thủ tục, có cache bộ nhớ phía server */
 const APP_VERSION = (() => { try { return require('./package.json').version || ''; } catch (_) { return ''; } })();
 const HOME_TTL = 10000; // 10 giây: trên Vercel mỗi container có bộ nhớ riêng nên để ngắn để các container cập nhật nhanh sau khi sửa dữ liệu
-const MEDIA_SETTINGS = ['bg_image', 'site_logo'];
+const MEDIA_SETTINGS = ['bg_image', 'site_logo', 'side_image'];
 let homeCache = null;
 const fullCache = new Map();
 function bust() { homeCache = null; fullCache.clear(); }

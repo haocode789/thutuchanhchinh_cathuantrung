@@ -1,6 +1,6 @@
 {
   "name": "ho-tro-thu-tuc-hanh-chinh",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "description": "Phần mềm Hỗ trợ Thủ tục Hành chính - giao diện xanh lá theo mẫu, sửa trực tiếp bằng biểu tượng bút, quản trị tài khoản và phân quyền",
   "main": "server.js",
   "scripts": {

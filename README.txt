@@ -1,6 +1,7 @@
-THUẬN TRUNG v3.3.0
+THUẬN TRUNG v3.5.0
 
 Các thay đổi chính:
+- v3.5.0: Thêm nút "Thực hiện ngay" khi xem thủ tục: màn hình chia đôi ngay trong cửa sổ, bên trái là video + trình tự + tài liệu hướng dẫn, bên phải là trang làm thủ tục (link cài ở ô "Link làm thủ tục trực tuyến"). Kéo thanh giữa để đổi độ rộng; trang không cho nhúng thì có nút chia đôi bằng 2 cửa sổ.
 - Bỏ 4 thẻ số liệu trên trang chủ.
 - Bỏ dải nút lọc nhanh lĩnh vực bên dưới tiêu đề danh mục.
 - Bỏ mục Cài đặt và Trợ giúp khỏi nhóm Tiện ích khác trên thanh bên.

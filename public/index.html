@@ -126,6 +126,55 @@ body{background:var(--main-bg-color)!important;color:#1e293b}
  .hero{padding:16px}.hero .header-logo{display:block;width:52px;height:52px}.hero .header-bar{gap:12px}.hero .header-title-main{font-size:1.5rem}.hero .header-title-sub{font-size:1rem}
  .search-go{padding:10px 18px}.catalog-head h2{font-size:1.2rem}.catalog-panel{padding:12px}
 }
+/* ===== Chia đôi màn hình: video/hướng dẫn (trái) + trang làm thủ tục (phải) ===== */
+.btn-do-now{background:linear-gradient(135deg,#16a34a,#22c55e);border:0;color:#fff;font-weight:900;border-radius:50px;padding:6px 16px;box-shadow:0 4px 14px rgba(22,163,74,.45);white-space:nowrap}.btn-do-now:hover{filter:brightness(.93);color:#fff}
+#splitRight{display:none;flex:1 1 0;min-width:0;flex-direction:column;background:#fff}
+#splitGutter{display:none;flex:0 0 10px;cursor:col-resize;background:linear-gradient(90deg,#cbd5e1,#e2e8f0,#cbd5e1);position:relative}
+#splitGutter:after{content:"";position:absolute;top:50%;left:3px;width:4px;height:48px;margin-top:-24px;border-radius:4px;background:#64748b}
+.split-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0f2942;color:#fff;flex:none;flex-wrap:wrap}
+.split-bar .service-host{background:rgba(255,255,255,.15);color:#fff;flex:1 1 120px;min-width:0}
+.split-bar .btn{font-weight:700;white-space:nowrap}
+.split-note{background:#fff7e0;color:#7a5200;font-size:.84rem;padding:7px 12px;flex:none;border-bottom:1px solid #f1d98a;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.split-note button{font-weight:700}
+#serviceFrame{flex:1 1 auto;width:100%;border:0;background:#fff}
+#videoModal.split .modal-dialog{max-width:none;width:100vw;height:100vh;margin:0}
+#videoModal.split .modal-content{height:100vh;max-height:100vh;border-radius:0}
+#videoModal.split .modal-body{display:flex;flex-direction:row;overflow:hidden;padding:0}
+#videoModal.split .detail-grid{flex:0 0 var(--split-w,42%);min-width:300px;max-width:75%;overflow-y:auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"video" "info";align-self:stretch}
+#videoModal.split .dg-service{display:none!important}
+#videoModal.split #splitRight{display:flex}
+#videoModal.split #splitGutter{display:block}
+#videoModal.split-dragging iframe{pointer-events:none}
+#videoModal.split-dragging{user-select:none}
+@media(max-width:991.98px){
+ #videoModal.split .modal-body{flex-direction:column}
+ #videoModal.split .detail-grid{flex:0 0 40%;max-width:none;min-width:0;width:100%}
+ #videoModal.split #splitGutter{display:none!important}
+ #videoModal.split .dg-video{position:static}
+}
+/* ===== Tùy chỉnh kích thước khi chia đôi ===== */
+.split-tools{display:none;gap:6px;flex-wrap:wrap;margin-left:auto;margin-right:8px}
+.split-tools .btn{font-weight:700;white-space:nowrap}
+.split-tools .btn.active{background:#ffc107;border-color:#ffc107;color:#1e293b}
+#videoModal.split .split-tools{display:flex}
+#videoModal.split #doNowBtn{display:none!important}
+#videoModal.split #doNowBtn+.btn{margin-left:0}
+#videoModal.split .detail-grid{flex:0 0 var(--split-w,50%);min-width:0;max-width:none;align-content:start}
+#videoModal.split .dg-video{width:100%;max-width:calc((100vh - 110px)*16/9);justify-self:center}
+#splitGutter{touch-action:none}
+#videoModal.split.max-video .detail-grid{flex:1 1 100%}
+#videoModal.split.max-video .dg-info,#videoModal.split.max-video #splitRight,#videoModal.split.max-video #splitGutter{display:none!important}
+#videoModal.split.max-service .detail-grid,#videoModal.split.max-service #splitGutter{display:none!important}
+@media(max-width:991.98px){
+ #videoModal.split .detail-grid{flex:0 0 var(--split-h,40%);min-height:0}
+ #videoModal.split #splitGutter{display:block!important;flex:0 0 16px;cursor:row-resize}
+ #splitGutter:after{top:6px;left:50%;width:48px;height:4px;margin:0 0 0 -24px}
+ #videoModal.split.max-video .detail-grid{flex:1 1 100%}
+ #videoModal.split.max-video #splitGutter,#videoModal.split.max-service #splitGutter{display:none!important}
+ #videoModal.split .modal-header{flex-wrap:wrap}
+ .split-tools [data-size]{display:none}
+ .split-tools .btn{font-size:.75rem;padding:3px 8px}
+}
 /* hộp quản trị */
 #adminModal .modal-header{background:linear-gradient(120deg,rgba(15,41,66,.9),rgba(29,95,214,.92)),var(--main-bg-image) center/cover;color:#fff;padding:18px 24px;border:0}
 .admin-ico{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-right:14px;flex:none}
@@ -400,16 +449,16 @@ body{background:#e8eff5!important}
 <div class="modal fade" id="categoryListModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header bg-primary text-white"><h5 class="modal-title fw-bold" id="categoryModalTitle">Danh sách thủ tục</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><div id="modalProceduresList" class="list-group"></div></div></div></div></div>
 
 <!-- xem video -->
-<div class="modal fade" id="videoModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header text-white"><h5 class="modal-title fw-bold" id="videoTitle">Xem hướng dẫn</h5><button class="btn btn-sm btn-warning ms-auto me-2 quick-edit-inline" id="quickEditProcedureBtn"><i class="fa-solid fa-pen me-1"></i>Sửa thủ tục</button><button class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="closeVideo()"></button></div>
+<div class="modal fade" id="videoModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header text-white"><h5 class="modal-title fw-bold" id="videoTitle">Xem hướng dẫn</h5><div class="split-tools"><button class="btn btn-sm btn-outline-light" data-size="30" onclick="setSplit(30)">Video nhỏ</button><button class="btn btn-sm btn-outline-light" data-size="50" onclick="setSplit(50)">Bằng nhau</button><button class="btn btn-sm btn-outline-light" data-size="70" onclick="setSplit(70)">Video lớn</button><button class="btn btn-sm btn-outline-light" id="maxVideoBtn" onclick="toggleMax('video')">Chỉ xem video</button><button class="btn btn-sm btn-outline-light" id="maxServiceBtn" onclick="toggleMax('service')">Chỉ làm thủ tục</button><button class="btn btn-sm btn-light" onclick="fullVideo()"><i class="fa-solid fa-expand me-1"></i>Toàn màn hình</button></div><button class="btn btn-sm btn-do-now ms-auto me-2" id="doNowBtn" onclick="doNow()"><i class="fa-solid fa-bolt me-1"></i>Thực hiện ngay</button><button class="btn btn-sm btn-warning me-2 quick-edit-inline" id="quickEditProcedureBtn"><i class="fa-solid fa-pen me-1"></i>Sửa thủ tục</button><button class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="closeVideo()"></button></div>
 <div class="modal-body p-0 bg-light"><div class="detail-grid" id="detailGrid">
-<div class="dg-video"><div class="video-container"><iframe id="videoIframe" allowfullscreen></iframe></div><div id="videoPausedNote" class="video-paused"><i class="fa-solid fa-window-restore fs-1"></i><div class="fw-bold">Video đang phát ở cửa sổ bên trái</div><button class="btn btn-light btn-sm fw-bold" onclick="resumeVideo()"><i class="fa-solid fa-play me-1"></i>Phát lại tại đây</button></div></div>
+<div class="dg-video"><div class="video-container"><iframe id="videoIframe" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe></div><div id="videoPausedNote" class="video-paused"><i class="fa-solid fa-window-restore fs-1"></i><div class="fw-bold">Video đang phát ở cửa sổ bên trái</div><button class="btn btn-light btn-sm fw-bold" onclick="resumeVideo()"><i class="fa-solid fa-play me-1"></i>Phát lại tại đây</button></div></div>
 <div class="dg-service" id="servicePanel"><div class="service-card">
 <h5><i class="fa-solid fa-laptop-file text-primary me-2"></i>Làm thủ tục trực tuyến</h5>
 <div class="mb-3"><span class="service-host"><i class="fa-solid fa-link"></i><span id="serviceHost"></span></span></div>
-<div class="only-desktop mb-2"><button class="btn-parallel" onclick="openParallel()"><i class="fa-solid fa-table-columns me-2"></i>Vừa xem video vừa làm thủ tục</button></div>
+<div class="mb-2"><button class="btn-parallel" onclick="doNow()"><i class="fa-solid fa-bolt me-2"></i>Thực hiện ngay</button></div><div class="only-desktop mb-2"><button class="btn-service" style="width:100%" onclick="openParallel()"><i class="fa-solid fa-window-restore me-2"></i>Chia đôi bằng 2 cửa sổ riêng</button></div>
 <a id="openServiceBtn" class="btn-service mb-3" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>Chỉ mở trang làm thủ tục</a>
-<div class="service-tip only-desktop"><b>Cách dùng:</b> bấm nút xanh, màn hình tự chia đôi: <b>video ở bên trái</b>, <b>trang làm thủ tục ở bên phải</b>. Xem đến bước nào thì làm bước đó.</div>
-<div class="service-tip only-mobile"><b>Trên điện thoại:</b> video luôn ghim ở phía trên khi bạn kéo xuống xem các bước. Bấm “Chỉ mở trang làm thủ tục” để làm, xong quay lại thẻ này để xem tiếp video.</div>
+<div class="service-tip only-desktop"><b>Cách dùng:</b> bấm <b>Thực hiện ngay</b>, màn hình tự chia đôi: <b>video và hướng dẫn ở bên trái</b>, <b>trang làm thủ tục ở bên phải</b>.</div>
+<div class="service-tip only-mobile"><b>Trên điện thoại:</b> bấm <b>Thực hiện ngay</b>: video và hướng dẫn ở nửa trên, trang làm thủ tục ở nửa dưới.</div>
 <div id="parallelMsg" class="alert alert-warning small mt-3 mb-0" style="display:none"><b>Trình duyệt đang chặn cửa sổ bật lên.</b> Bấm biểu tượng chặn ở thanh địa chỉ, chọn “Luôn cho phép”, rồi bấm lại. Hoặc mở từng cửa sổ:<div class="d-flex flex-wrap gap-2 mt-2"><button class="btn btn-sm btn-primary fw-bold" onclick="openParallelPart('video')">1. Mở video (bên trái)</button><button class="btn btn-sm btn-primary fw-bold" onclick="openParallelPart('service')">2. Mở trang làm thủ tục (bên phải)</button></div></div>
 </div></div>
 <div class="dg-info">
@@ -418,7 +467,10 @@ body{background:#e8eff5!important}
 <div id="contactSection" class="mb-4" style="display:none"><h5 class="fw-bold text-info"><i class="fa-solid fa-address-book me-2"></i>Thông tin liên hệ</h5><div id="contactText" class="card card-body bg-white" style="white-space:pre-line;line-height:1.7"></div></div>
 <div id="commonErrorsSection" class="mb-4" style="display:none"><h5 class="fw-bold text-danger">1. <i class="fa-solid fa-triangle-exclamation me-2"></i>Các Lỗi Thường Gặp & Cách Khắc Phục</h5><div id="commonErrorsText" class="card card-body bg-white border-warning mb-2" style="white-space:pre-line"></div><button id="commonErrorsDocBtn" class="btn btn-outline-danger fw-bold" style="display:none"><i class="fa-solid fa-file-word me-2"></i>Xem file Word lỗi thường gặp</button></div>
 <div id="documentSection" style="display:none"><h5 class="fw-bold text-primary">2. <i class="fa-solid fa-file-lines me-2"></i>Tài Liệu Hướng Dẫn Minh Họa</h5><button id="docViewBtn" class="btn btn-outline-primary fw-bold"><i class="fa-solid fa-eye me-2"></i>Xem tài liệu trực tiếp</button></div>
-</div></div></div></div></div></div>
+</div></div><div id="splitGutter" title="Kéo để đổi kích thước, bấm đúp để chia đều" tabindex="0" role="separator" aria-label="Đổi kích thước hai phần"></div>
+<div id="splitRight"><div class="split-bar"><i class="fa-solid fa-laptop-file"></i><span class="service-host"><i class="fa-solid fa-link"></i><span id="splitHost"></span></span><button class="btn btn-sm btn-light" onclick="reloadServiceFrame()" title="Tải lại trang"><i class="fa-solid fa-rotate-right me-1"></i>Tải lại</button><a id="splitOpenTab" class="btn btn-sm btn-light" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i>Mở tab mới</a><button class="btn btn-sm btn-warning" onclick="exitSplit()"><i class="fa-solid fa-xmark me-1"></i>Thoát chia đôi</button></div>
+<div class="split-note" id="splitNote"><span><i class="fa-solid fa-circle-info me-1"></i>Nếu bên dưới trống hoặc báo <b>“từ chối kết nối”</b>, trang này không cho nhúng vào phần mềm.</span><button class="btn btn-sm btn-primary" onclick="splitToWindows()"><i class="fa-solid fa-table-columns me-1"></i>Chia đôi bằng 2 cửa sổ</button><button class="btn btn-sm btn-outline-secondary ms-auto" onclick="$('splitNote').style.display='none'" title="Ẩn"><i class="fa-solid fa-xmark"></i></button></div>
+<iframe id="serviceFrame" title="Trang làm thủ tục trực tuyến" referrerpolicy="strict-origin-when-cross-origin" allow="camera; microphone; geolocation; clipboard-write; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads"></iframe></div></div></div></div></div>
 
 <!-- xem tài liệu -->
 <div class="modal fade" id="documentModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content"><div class="modal-header bg-primary text-white"><h5 class="modal-title fw-bold" id="documentModalTitle">Xem tài liệu</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body bg-light"><div id="documentPreview" class="document-preview"><div class="p-5 text-center text-muted">Đang mở tài liệu...</div></div></div></div></div></div>
@@ -644,10 +696,35 @@ function cfgAdminFlag(k,v){cfgDraft.admin=cfgDraft.admin||{};cfgDraft.admin[k]=v
 function bindExtras(){$('pickProcList').addEventListener('change',e=>{const cb=e.target;if(!cb||cb.type!=='checkbox')return;const id=Number(cb.value);cb.checked?pickSet.add(id):pickSet.delete(id);const r=cb.closest('.cp-row');if(r)r.classList.toggle('on',cb.checked);updatePickCount();});}
 /* ===== Làm thủ tục trực tuyến song song với video ===== */
 function httpUrl(u){u=String(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:'';}catch(e){return '';}}
-function renderServicePanel(p){const url=httpUrl(p.service_url);$('detailGrid').classList.toggle('no-service',!url);$('servicePanel').style.display=url?'block':'none';$('parallelMsg').style.display='none';$('videoPausedNote').style.display='none';if(!url)return;let host=url;try{host=new URL(url).hostname.replace(/^www\./,'');}catch(e){}$('serviceHost').textContent=host;$('openServiceBtn').href=url;}
+function renderServicePanel(p){const url=httpUrl(p.service_url);exitSplit();const nb=$('doNowBtn');if(nb){nb.style.display=(url||document.body.classList.contains('admin-on'))?'':'none';nb.classList.toggle('opacity-50',!url);}$('detailGrid').classList.toggle('no-service',!url);$('servicePanel').style.display=url?'block':'none';$('parallelMsg').style.display='none';$('videoPausedNote').style.display='none';if(!url)return;let host=url;try{host=new URL(url).hostname.replace(/^www\./,'');}catch(e){}$('serviceHost').textContent=host;$('openServiceBtn').href=url;}
 function popupFeatures(side){const sw=screen.availWidth||window.innerWidth,sh=screen.availHeight||window.innerHeight,sl=screen.availLeft||0,st=screen.availTop||0,half=Math.floor(sw/2);const left=side==='left'?sl:sl+half,w=(side==='left'?half:sw-half)-12;return `popup=yes,left=${left},top=${st},width=${Math.max(420,w)},height=${Math.max(420,sh-90)}`;}
 function openParallelPart(which){const p=currentVideoItem;if(!p)return null;if(which==='video')return window.open('/watch.html?id='+encodeURIComponent(p.id),'tthc_video',popupFeatures('left'));const url=httpUrl(p.service_url);return url?window.open(url,'tthc_service',popupFeatures('right')):null;}
 function openParallel(){const p=currentVideoItem;if(!p||!httpUrl(p.service_url))return;const wv=openParallelPart('video'),ws=openParallelPart('service');if(wv&&ws){$('parallelMsg').style.display='none';$('videoIframe').src='';$('videoPausedNote').style.display='flex';showToast('Đã chia đôi màn hình: video bên trái, trang làm thủ tục bên phải.','success');}else{$('parallelMsg').style.display='block';}}
+/* ===== Thực hiện ngay: chia đôi màn hình trong cùng cửa sổ ===== */
+function doNow(){const p=currentVideoItem;if(!p)return;const url=httpUrl(p.service_url);if(!url){showToast('Thủ tục này chưa cài link làm thủ tục. Bấm “Sửa thủ tục” để dán link.','info');return;}
+let host=url;try{host=new URL(url).hostname.replace(/^www\./,'');}catch(e){}
+$('splitHost').textContent=host;$('splitOpenTab').href=url;$('splitNote').style.display='flex';
+const fr=$('serviceFrame');if(fr.dataset.url!==url){fr.src=url;fr.dataset.url=url;}
+$('videoPausedNote').style.display='none';
+$('videoModal').classList.add('split');restoreSplit();const g=document.querySelector('#videoModal .detail-grid');if(g)g.scrollTop=0;}
+function exitSplit(){const m=$('videoModal');if(!m)return;m.classList.remove('split','split-dragging','max-video','max-service');markSizeButtons();const fr=$('serviceFrame');if(fr&&fr.dataset.url){fr.src='about:blank';delete fr.dataset.url;}}
+function reloadServiceFrame(){const fr=$('serviceFrame'),u=fr.dataset.url;if(u){fr.src='about:blank';setTimeout(()=>{fr.src=u;},60);}}
+function splitToWindows(){exitSplit();openParallel();}
+function isStacked(){return window.matchMedia('(max-width: 991.98px)').matches;}
+function splitKey(){return isStacked()?'--split-h':'--split-w';}
+function markSizeButtons(){const m=$('videoModal'),cur=Math.round(parseFloat(m.style.getPropertyValue(splitKey())));const mv=m.classList.contains('max-video'),ms=m.classList.contains('max-service');m.querySelectorAll('.split-tools [data-size]').forEach(b=>b.classList.toggle('active',!mv&&!ms&&Number(b.dataset.size)===cur));$('maxVideoBtn').classList.toggle('active',mv);$('maxServiceBtn').classList.toggle('active',ms);}
+function setSplit(v){const m=$('videoModal');v=Math.round(Math.min(85,Math.max(15,v)));m.classList.remove('max-video','max-service');m.style.setProperty(splitKey(),v+'%');try{localStorage.setItem('tthc'+splitKey(),v);}catch(e){}markSizeButtons();}
+function restoreSplit(){let v=0;try{v=Number(localStorage.getItem('tthc'+splitKey()));}catch(e){}setSplit(v||(isStacked()?40:50));}
+function toggleMax(which){const m=$('videoModal'),c='max-'+which,on=!m.classList.contains(c);m.classList.remove('max-video','max-service');m.classList.toggle(c,on);markSizeButtons();}
+function fullVideo(){const f=$('videoIframe'),req=f.requestFullscreen||f.webkitRequestFullscreen;if(req)req.call(f);else toggleMax('video');}
+(function(){const m=document.getElementById('videoModal'),gut=document.getElementById('splitGutter');if(!m||!gut)return;
+const move=e=>{if(!m.classList.contains('split-dragging'))return;const b=m.querySelector('.modal-body').getBoundingClientRect();setSplit(isStacked()?(e.clientY-b.top)/b.height*100:(e.clientX-b.left)/b.width*100);};
+const up=()=>m.classList.remove('split-dragging');
+gut.addEventListener('pointerdown',e=>{gut.setPointerCapture(e.pointerId);m.classList.add('split-dragging');e.preventDefault();});
+gut.addEventListener('pointermove',move);gut.addEventListener('pointerup',up);gut.addEventListener('pointercancel',up);gut.addEventListener('lostpointercapture',up);
+gut.addEventListener('dblclick',()=>setSplit(50));
+gut.addEventListener('keydown',e=>{const d={ArrowLeft:-5,ArrowUp:-5,ArrowRight:5,ArrowDown:5}[e.key];if(!d)return;e.preventDefault();setSplit((parseFloat(m.style.getPropertyValue(splitKey()))||50)+d);});
+m.addEventListener('hidden.bs.modal',()=>{exitSplit();document.getElementById('videoIframe').src='';});})();
 function resumeVideo(){if(currentVideoItem)$('videoIframe').src=currentVideoItem.video_url||'';$('videoPausedNote').style.display='none';}
 function syncBrand(){const l=$('uiLogo'),sl=$('uiLogoSide');if(l&&sl){const src=l.getAttribute('src')||'logo.jpg';if(sl.getAttribute('src')!==src)sl.src=src;}const t=$('uiTitleMain'),st=$('uiSideTitle');if(t&&st)st.textContent=t.textContent;const u=$('uiTitleSub'),su=$('uiSideSub');if(u&&su)su.textContent=u.textContent;}
 function renderProcedureList(items,title){$('categoryModalTitle').textContent=title;const box=$('modalProceduresList');box.innerHTML=items.length?items.map((p,i)=>`<div class="list-group-item d-flex align-items-center gap-3 p-3"><span class="badge bg-primary rounded-pill fs-6">${i+1}</span><div class="flex-grow-1"><strong>${esc(p.title)}</strong>${tagPill(p)}<div class="small text-muted">${esc(p.category||'')}</div></div><button class="btn btn-sm btn-outline-warning quick-edit-inline" onclick="quickEditProcedure(${p.id})"><i class="fa-solid fa-pen"></i></button><button class="btn btn-sm btn-danger" onclick="watchVideoById(${p.id})"><i class="fa-solid fa-circle-play"></i></button></div>`).join(''):'<div class="text-center text-muted p-4">Chưa có thủ tục phù hợp.</div>';modal('categoryListModal').show();}
@@ -658,7 +735,7 @@ function watchVideoById(id){const p=allProcedures.find(x=>Number(x.id)===Number(
 function renderSteps(p){const steps=String(p.steps||'').split(/\r?\n/).map(s=>s.trim().replace(/^(?:bước\s*)?\d+\s*[.):\-–]\s*/i,'')).filter(Boolean);$('stepsSection').style.display=steps.length?'block':'none';$('stepsList').innerHTML=steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('');}
 function renderContactInfo(p){const tx=String(p.contact_info||'').trim();$('contactSection').style.display=tx?'block':'none';$('contactText').innerHTML=esc(tx).replace(/(?:\+?84|0)(?:[\s.\-]?\d){8,10}/g,m=>`<a href="tel:${m.replace(/[^\d+]/g,'')}">${m}</a>`);}
 function watchVideo(p){currentVideoItem=p;$('videoTitle').textContent=p.title;$('videoIframe').src=p.video_url||'';renderServicePanel(p);$('quickEditProcedureBtn').onclick=()=>quickEditProcedure(p.id);const c=allCategories.find(x=>x.name===p.category)||{};const ct=contactOf(c);const agency=ct.agency||p.agency||'';const mapUrl=ct.map_url||p.map_url||'';const phone=ct.phone||p.phone||'';const info=[];if(agency)info.push(`<div class="info-box"><strong>Cơ quan thực hiện</strong><div>${esc(agency)}</div></div>`);if(mapUrl)info.push(`<div class="info-box"><strong>Địa chỉ</strong><div><a href="${esc(mapUrl)}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success mt-1"><i class="fa-solid fa-location-dot me-1"></i>Mở địa chỉ Google Maps</a></div></div>`);if(phone)info.push(`<div class="info-box"><strong>Số điện thoại</strong><div><a href="tel:${esc(phone)}">${esc(phone)}</a></div></div>`);$('procedureContactInfo').innerHTML=info.length?info.join(''):'<div class="text-muted">Lĩnh vực này chưa cập nhật thông tin liên hệ.</div>';renderSteps(p);renderContactInfo(p);const hasErrDoc=p.has_err_doc??!!p.common_errors_doc_url,hasDoc=p.has_doc??!!p.document_url;const hasErr=String(p.common_errors||'').trim()||hasErrDoc;$('commonErrorsSection').style.display=hasErr?'block':'none';$('commonErrorsText').style.display=String(p.common_errors||'').trim()?'block':'none';$('commonErrorsText').textContent=p.common_errors||'';$('commonErrorsDocBtn').style.display=hasErrDoc?'inline-block':'none';$('commonErrorsDocBtn').onclick=async()=>{showToast('Đang tải tài liệu...','info');const f=await getFullProcedure(p.id)||p;openDocument(f.common_errors_doc_url,p.common_errors_doc_name||'Lỗi thường gặp');};$('documentSection').style.display=hasDoc?'block':'none';$('docViewBtn').onclick=async()=>{showToast('Đang tải tài liệu...','info');const f=await getFullProcedure(p.id)||p;openDocument(f.document_url,p.document_name||'Tài liệu hướng dẫn');};modal('videoModal').show();}
-function closeVideo(){$('videoIframe').src='';$('videoPausedNote').style.display='none';}
+function closeVideo(){exitSplit();$('videoIframe').src='';$('videoPausedNote').style.display='none';}
 async function openDocument(url,name){if(!url)return;$('documentModalTitle').textContent=name||'Xem tài liệu';const box=$('documentPreview');box.innerHTML='<div class="p-5 text-center text-muted">Đang mở tài liệu...</div>';modal('documentModal').show();const lower=String(name||url).toLowerCase();if(url.startsWith('data:application/pdf')){box.innerHTML=`<iframe src="${url}"></iframe>`;return;}if(url.startsWith('data:')&&(lower.endsWith('.docx')||url.includes('officedocument.wordprocessingml.document'))){try{const b64=url.split(',')[1];const bin=atob(b64);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);await loadMammoth();const result=await mammoth.convertToHtml({arrayBuffer:arr.buffer});box.innerHTML=`<div class="docx-html">${result.value}</div>`;return;}catch(e){box.innerHTML='<div class="p-4 text-danger">Không thể đọc file Word này trực tiếp.</div>';return;}}if(/^https?:/i.test(url)&&(/\.docx?(\?|#|$)/i.test(url)||lower.endsWith('.doc')||lower.endsWith('.docx'))){box.innerHTML=`<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}"></iframe>`;return;}if(/^https?:/i.test(url)){box.innerHTML=`<iframe src="${esc(url)}"></iframe>`;return;}box.innerHTML=`<iframe src="${url}"></iframe>`;}
 async function showStats(){modal('statsModal').show();$('statsContent').innerHTML='<div class="text-center p-4">Đang tải...</div>';try{const d=await(await fetch('/api/stats')).json();const s=d.data||{};$('statsContent').innerHTML=`${statCard('Người truy cập',s.uniqueVisitors||0,'fa-users')}${statCard('Tổng lượt truy cập',s.totalVisits||0,'fa-eye')}${statCard('Thủ tục',s.procedures||0,'fa-list-check')}${statCard('Lĩnh vực',s.categories||0,'fa-folder-open')}`;}catch(e){$('statsContent').innerHTML='<div class="text-danger">Không tải được thống kê.</div>';}}
 function statCard(label,num,icon){return `<div class="col-6"><div class="card stat-card p-4 text-center"><i class="fa-solid ${icon} fs-2 text-primary mb-2"></i><div class="display-6 fw-bold">${Number(num).toLocaleString('vi-VN')}</div><div class="fw-semibold">${label}</div></div></div>`;}
